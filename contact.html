@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Northstar Studio</title>
+  <style>
+    :root {
+      --ink: #18202b;
+      --paper: #f6f3eb;
+      --accent: #e85d04;
+      --line: #c9c2b3;
+      --muted: #687079;
+      --error: #a62929;
+      --success: #2d6444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    nav {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      color: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .back-link {
+      color: inherit;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: clamp(48px, 8vw, 110px);
+      padding: 64px 0 80px;
+    }
+
+    .intro h1 {
+      margin: 0 0 22px;
+      font-size: clamp(3.2rem, 7vw, 6.3rem);
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+    }
+
+    .intro p {
+      max-width: 360px;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .details {
+      margin-top: 48px;
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .details strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 18px;
+      align-content: start;
+    }
+
+    .field { display: flex; flex-direction: column; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      margin-bottom: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--ink);
+      font: 1rem Arial, sans-serif;
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    input, select { height: 50px; padding: 0 13px; }
+    textarea { min-height: 150px; resize: vertical; padding: 13px; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(24, 32, 43, 0.08);
+    }
+
+    input.invalid, select.invalid, textarea.invalid {
+      border-color: var(--error);
+    }
+
+    .error {
+      min-height: 18px;
+      margin: 5px 0 0;
+      color: var(--error);
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+    }
+
+    .submit-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    button {
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white;
+      font: 700 0.9rem Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    button:hover { background: #2b3542; }
+    button:disabled { cursor: wait; opacity: 0.7; }
+
+    .status {
+      min-height: 22px;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .status.success { color: var(--success); }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 32px, 1120px); }
+      nav { height: 72px; }
+      main {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 44px 0;
+      }
+      .intro h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
+      form { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .submit-row { grid-column: auto; align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html">Northstar Studio</a>
+      <a class="back-link" href="index.html">&#8592; Back to home</a>
+    </nav>
+
+    <main>
+      <section class="intro">
+        <h1>Let’s make something.</h1>
+        <p>Tell us a little about the project, the challenge, or the idea you cannot stop thinking about.</p>
+        <div class="details">
+          <strong>Email</strong>
+          hello@northstar.studio
+        </div>
+      </section>
+
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name">
+          <p class="error" id="nameError" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com">
+          <p class="error" id="emailError" aria-live="polite"></p>
+        </div>
+
+        <div class="field full">
+          <label for="service">Project type</label>
+          <select id="service" name="service">
+            <option value="">Choose a project type</option>
+            <option value="brand">Brand identity</option>
+            <option value="website">Website or digital product</option>
+            <option value="campaign">Campaign or launch</option>
+            <option value="other">Something else</option>
+          </select>
+          <p class="error" id="serviceError" aria-live="polite"></p>
+        </div>
+
+        <div class="field full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="What would you like to create?"></textarea>
+          <p class="error" id="messageError" aria-live="polite"></p>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit">Send inquiry</button>
+          <p class="status" id="formStatus" role="status"></p>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const fields = {
+      name: document.getElementById("name"),
+      email: document.getElementById("email"),
+      service: document.getElementById("service"),
+      message: document.getElementById("message")
+    };
+
+    const validators = {
+      name: value => {
+        if (!value.trim()) return "Please enter your name.";
+        if (value.trim().length < 2) return "Name must be at least 2 characters.";
+        return "";
+      },
+      email: value => {
+        if (!value.trim()) return "Please enter your email address.";
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!emailPattern.test(value.trim())) return "Please enter a valid email address.";
+        return "";
+      },
+      service: value => value ? "" : "Please choose a project type.",
+      message: value => {
+        if (!value.trim()) return "Please tell us about your project.";
+        if (value.trim().length < 20) return "Message must be at least 20 characters.";
+        return "";
+      }
+    };
+
+    function validateField(fieldName) {
+      const field = fields[fieldName];
+      const error = document.getElementById(fieldName + "Error");
+      const message = validators[fieldName](field.value);
+
+      field.classList.toggle("invalid", Boolean(message));
+      field.setAttribute("aria-invalid", Boolean(message));
+      error.textContent = message;
+      return !message;
+    }
+
+    Object.entries(fields).forEach(([name, field]) => {
+      field.addEventListener("blur", () => validateField(name));
+      field.addEventListener("input", () => {
+        if (field.classList.contains("invalid")) validateField(name);
+      });
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const valid = Object.keys(fields).map(validateField).every(Boolean);
+      const status = document.getElementById("formStatus");
+      status.className = "status";
+
+      if (!valid) {
+        status.textContent = "Please review the highlighted fields.";
+        const firstInvalid = form.querySelector(".invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      status.textContent = "Thanks! Your inquiry is ready to send.";
+      status.classList.add("success");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
