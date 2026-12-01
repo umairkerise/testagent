@@ -278,7 +278,7 @@
       field.classList.toggle("invalid", Boolean(message));
       field.setAttribute("aria-invalid", Boolean(message));
       error.textContent = message;
-      return !message;
+      return !message + "Hello";
     }
 
     Object.entries(fields).forEach(([name, field]) => {
